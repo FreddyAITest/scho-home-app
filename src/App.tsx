@@ -4,6 +4,7 @@ import type { Session } from '@supabase/supabase-js'
 import { isConfigured, supabase } from './lib/supabase'
 import { Login } from './pages/Login'
 import { Dashboard } from './pages/Dashboard'
+import { Nerd } from './pages/Nerd'
 import { SetupNotice } from './pages/SetupNotice'
 import { Spinner } from './components/Spinner'
 
@@ -53,6 +54,10 @@ export default function App() {
         <Route
           path="/app"
           element={session ? <Dashboard session={session} /> : <Navigate to="/" replace />}
+        />
+        <Route
+          path="/nerd"
+          element={session ? <Nerd session={session} /> : <Navigate to="/" replace />}
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

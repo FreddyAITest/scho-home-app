@@ -1,0 +1,10 @@
+[Unit]
+Description=scho-home nerd collector timer
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

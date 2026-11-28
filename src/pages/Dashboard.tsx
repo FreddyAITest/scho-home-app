@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { Spinner } from '../components/Spinner'
@@ -120,6 +121,12 @@ export function Dashboard({ session }: { session: Session }) {
               <p className="text-sm font-medium leading-tight">{displayName}</p>
               <p className="text-xs text-slate-500">{session.user.email}</p>
             </div>
+            <Link
+              to="/nerd"
+              className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-800 transition hover:bg-emerald-100"
+            >
+              Nerd-Terminal
+            </Link>
             <button
               type="button"
               onClick={signOut}
